@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>SpriteForge Studio — Pixel Studio</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body class="h-screen w-screen flex flex-col select-none text-xs" data-theme="midnight">
+<!-- TOP HEADER -->
+    <header class="panel px-3 py-1.5 flex items-center justify-between border-x-0 border-t-0 z-40 flex-shrink-0 gap-2 flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
+            <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+                <div class="p-1.5 rounded-lg text-white shadow" style="background: var(--accent);"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                <span class="text-sm font-bold tracking-tight">SpriteForge</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 input-box p-0.5 rounded-lg">
+                <a href="index.html" id="btn-home-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90" ><i data-lucide="home" class="w-3.5 h-3.5"></i> Home</a>
+                <a href="studio.html" id="btn-maker-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-white shadow" style="background: var(--accent);"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Studio</a>
+                <a href="slicer.html" id="btn-slice-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90" ><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Slicer</a>
+                <a href="vault.html" id="btn-library-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90" >
+                    <i data-lucide="folder-heart" class="w-3.5 h-3.5"></i> Vault
+                    <span id="lib-count-badge" class="bg-emerald-500 text-[9px] font-bold px-1 rounded text-gray-950 hidden">0</span>
+                </a>
+                <a href="stacker.html" id="btn-stacker-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="box" class="w-3.5 h-3.5"></i> 3D Stacker</a>
+                <a href="tilemap.html" id="btn-tilemap-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="grid" class="w-3.5 h-3.5"></i> Tilemap</a>
+                <a href="flipbook.html" id="btn-anim-tab" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90" ><i data-lucide="film" class="w-3.5 h-3.5"></i> Flipbook</a>
+            </nav>
+
+            <div class="flex items-center gap-2 pl-2 border-l border-theme">
+                <button onclick="openProjectsModal()" class="px-2.5 py-1 rounded-lg surface hover:opacity-90 font-medium flex items-center gap-1.5">
+                    <i data-lucide="folder-kanban" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span id="lbl-project-name" class="max-w-[110px] truncate">Slime Sprite</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 text-muted"></i>
+                </button>
+                <span id="lbl-save-status" class="text-[10px] text-emerald-400 font-medium flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Saved</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <button onclick="openExportModal()" class="md:hidden px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold text-xs flex items-center gap-1"><i data-lucide="share" class="w-3.5 h-3.5"></i> Export</button>
+            <button onclick="document.getElementById('hdr-actions').classList.toggle('hidden'); document.getElementById('hdr-actions').classList.toggle('flex');" class="md:hidden p-1.5 rounded-lg surface text-muted" title="Menu"><i data-lucide="menu" class="w-4 h-4"></i></button>
+        </div>
+        <div id="hdr-actions" class="hidden md:flex items-center gap-1.5 flex-wrap w-full md:w-auto pt-1.5 md:pt-0 border-t md:border-t-0 border-theme">
+            <button onclick="startTutorial()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 font-semibold flex items-center gap-1 transition">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Tutorial
+            </button>
+            <select id="sel-ui-theme" class="input-box rounded-lg px-2 py-1 text-[11px] font-medium" title="UI Theme">
+                <option value="midnight">Midnight</option>
+                <option value="aseprite">Aseprite Classic</option>
+                <option value="nord">Nordic</option>
+                <option value="light">Daylight</option>
+            </select>
+            <button onclick="openNewSpriteModal()" class="px-2.5 py-1 rounded-lg surface hover:opacity-90 font-medium flex items-center gap-1"><i data-lucide="file-plus" class="w-3.5 h-3.5"></i> New</button>
+            <button onclick="triggerStudioImport()" class="px-2.5 py-1 rounded-lg surface hover:opacity-90 font-medium flex items-center gap-1"><i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Open</button>
+            <input type="file" id="studio-import-input" accept="image/*,.json,.sprf,.sf,.ase,.aseprite" class="hidden">
+            <button onclick="openExportModal()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1 shadow"><i data-lucide="share" class="w-3.5 h-3.5"></i> Export</button>
+            <button onclick="openLayoutModal()" class="px-2.5 py-1 rounded-lg surface hover:opacity-90 font-semibold flex items-center gap-1 text-indigo-300" title="Customize UI Layout"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Edit UI</button>
+            <button onclick="toggleZenMode()" id="btn-zen" class="p-1.5 rounded-lg surface text-muted" title="Zen Mode (Tab)"><i data-lucide="maximize-2" class="w-3.5 h-3.5"></i></button>
+            <button onclick="openShortcutsModal()" class="p-1.5 rounded-lg surface text-muted" title="Shortcuts (?)"><i data-lucide="keyboard" class="w-3.5 h-3.5"></i></button>
+        </div>
+    </header>
+<div class="flex-1 flex overflow-hidden relative">
+<section id="maker-tab" class="tab-panel absolute inset-0 flex flex-col overflow-hidden">
+
+            <!-- Single Clean Contextual Top Bar -->
+            <div class="panel border-x-0 border-t-0 px-3 py-1 flex items-center justify-between gap-2 flex-wrap flex-shrink-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div class="flex items-center gap-1 pr-2 border-r border-theme">
+                        <button onclick="undoStudio()" id="btn-undo" class="p-1 rounded hover:bg-white/10 disabled:opacity-30" title="Undo (Ctrl+Z)"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="redoStudio()" id="btn-redo" class="p-1 rounded hover:bg-white/10 disabled:opacity-30" title="Redo (Ctrl+Y)"><i data-lucide="redo-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 pr-2 border-r border-theme">
+                        <span class="text-[10px] text-muted font-medium">Size</span>
+                        <input type="range" id="studio-brush-size" min="1" max="16" value="1" class="w-14 h-1">
+                        <span id="lbl-brush-size" class="font-mono text-[10px] w-6">1px</span>
+                        <button onclick="toggleBrushShape()" id="btn-brush-shape" class="px-1.5 py-0.5 rounded surface text-[10px] font-semibold">Sq</button>
+                    </div>
+
+                    <label class="flex items-center gap-1 cursor-pointer pr-2 border-r border-theme" title="Pixel-Perfect 1px strokes">
+                        <input type="checkbox" id="chk-pixel-perfect" checked class="w-3 h-3 rounded">
+                        <span class="text-[10px]">Perfect</span>
+                    </label>
+
+                    <!-- Prominent Mirror Painting Toggles -->
+                    <div id="tut-mirror-group" class="flex items-center gap-1 pr-2 border-r border-theme">
+                        <span class="text-[10px] text-muted">Mirror:</span>
+                        <button onclick="toggleMirrorAxis('h')" id="btn-mirror-h" class="px-1.5 py-0.5 rounded surface text-[10px] font-semibold" title="Mirror Horizontal Painting">X</button>
+                        <button onclick="toggleMirrorAxis('v')" id="btn-mirror-v" class="px-1.5 py-0.5 rounded surface text-[10px] font-semibold" title="Mirror Vertical Painting">Y</button>
+                        <select id="sel-radial-sym" onchange="studio.radialSym=+this.value; renderStudioViewport();" class="input-box rounded px-1 py-0.5 text-[10px]" title="Radial Symmetry">
+                            <option value="0">Rad: Off</option>
+                            <option value="4">4-Way</option>
+                            <option value="6">6-Way</option>
+                            <option value="8">8-Way</option>
+                        </select>
+                        <select id="sel-tiled" class="input-box rounded px-1 py-0.5 text-[10px] ml-1" title="Tiled Seamless Mode">
+                            <option value="none">Tile: Off</option>
+                            <option value="both">Tile: XY</option>
+                            <option value="x">Tile: X</option>
+                            <option value="y">Tile: Y</option>
+                        </select>
+                    </div>
+
+                    <!-- Auto Dark Gradient & FX -->
+                    <div id="tut-fx-group" class="flex items-center gap-1">
+                        <button onclick="applyAutoDarkGradient()" class="px-2 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/30 text-[10px] font-semibold flex items-center gap-1" title="Auto-apply top-lit / bottom-dark hue-shifted shading to cel">
+                            <i data-lucide="moon-star" class="w-3 h-3"></i> Auto Dark Gradient
+                        </button>
+                        <button onclick="applyOutlineFX()" class="px-2 py-0.5 rounded surface hover:opacity-90 text-[10px] font-medium">Outline</button>
+                        <button onclick="applyDropShadowFX()" class="px-2 py-0.5 rounded surface hover:opacity-90 text-[10px] font-medium">Shadow</button>
+                        <button onclick="transformActiveCel('flipH')" class="p-1 rounded hover:bg-white/10" title="Flip H"><i data-lucide="flip-horizontal-2" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="transformActiveCel('rotCW')" class="p-1 rounded hover:bg-white/10" title="Rotate 90°"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button onclick="document.getElementById('dock-inspector').classList.toggle('mobile-open')" class="md:hidden px-2 py-0.5 rounded surface text-[10px] font-semibold text-indigo-300 flex items-center gap-1"><i data-lucide="palette" class="w-3 h-3"></i> Color/Preview</button>
+                    <button onclick="togglePixelGrid()" id="btn-toggle-grid" class="px-2 py-0.5 rounded text-[10px] font-semibold text-white" style="background: var(--accent);">Grid</button>
+                    <button onclick="toggleOnionSkin()" id="btn-onion-skin" class="px-2 py-0.5 rounded surface text-[10px] font-medium text-muted">Onion</button>
+                    <button onclick="toggleValueFilter()" id="btn-val-filter" class="px-2 py-0.5 rounded surface text-[10px] font-medium text-muted" title="Grayscale Contrast / Value Check">Value</button>
+                    <div class="flex items-center gap-1 input-box px-1.5 py-0.5 rounded">
+                        <button onclick="adjustZoom(-2)" class="px-1 text-muted">-</button>
+                        <span id="lbl-zoom" class="font-mono text-[10px] w-9 text-center">1200%</span>
+                        <button onclick="adjustZoom(2)" class="px-1 text-muted">+</button>
+                        <button onclick="fitCanvasToView()" class="text-[10px] text-muted px-1 border-l border-theme">Fit</button>
+                    </div>
+                    <button onclick="commitStudioToLibrary()" class="px-2.5 py-1 rounded text-white font-semibold text-[10px] flex items-center gap-1 shadow" style="background: var(--accent);">
+                        <i data-lucide="plus-square" class="w-3 h-3"></i> Save to Vault
+                    </button>
+                </div>
+            </div>
+
+            <!-- Middle Area: 2-Col Zero-Scroll Tool Rail | Canvas | Zero-Scroll Inspector -->
+            <div class="flex-1 flex overflow-hidden min-h-0">
+
+                <!-- 2-COLUMN ZERO-SCROLL TOOL RAIL -->
+                <aside id="dock-tools" class="w-[74px] panel border-y-0 border-l-0 flex flex-col items-center pb-2 px-1.5 flex-shrink-0">
+                    <div class="panel-hdr w-full mb-1.5 !rounded-none !border-x-0 !border-t-0" onmousedown="startDragDock('dock-tools')">
+                        <span class="text-[9px]">Tools</span>
+                        <div class="panel-win-btns">
+                            <button onclick="toggleMinimizePanel('studio-tool-grid', this)" class="panel-win-btn" title="Minimize">─</button>
+                            <button onclick="closeDockPanel('dock-tools')" class="panel-win-btn close" title="Close">×</button>
+                        </div>
+                    </div>
+                    <div id="studio-tool-grid" class="grid grid-cols-2 gap-1 w-full">
+                        <button onclick="setStudioTool('pencil')" data-tool="pencil" class="rail-btn active" title="Pencil (B)"><i data-lucide="pencil" class="w-3.5 h-3.5"></i><span class="rail-key">B</span></button>
+                        <button onclick="setStudioTool('eraser')" data-tool="eraser" class="rail-btn" title="Eraser (E)"><i data-lucide="eraser" class="w-3.5 h-3.5"></i><span class="rail-key">E</span></button>
+                        <button onclick="setStudioTool('eyedropper')" data-tool="eyedropper" class="rail-btn" title="Eyedropper (I / Alt)"><i data-lucide="pipette" class="w-3.5 h-3.5"></i><span class="rail-key">I</span></button>
+                        <button onclick="setStudioTool('bucket')" data-tool="bucket" class="rail-btn" title="Paint Bucket (G)"><i data-lucide="paint-bucket" class="w-3.5 h-3.5"></i><span class="rail-key">G</span></button>
+                        <button onclick="setStudioTool('replace')" data-tool="replace" class="rail-btn" title="Replace Color (R)"><i data-lucide="replace" class="w-3.5 h-3.5"></i><span class="rail-key">R</span></button>
+                        <button onclick="setStudioTool('gradient')" data-tool="gradient" class="rail-btn" title="Linear Gradient (K)"><i data-lucide="blend" class="w-3.5 h-3.5"></i><span class="rail-key">K</span></button>
+                        <button onclick="setStudioTool('spray')" data-tool="spray" class="rail-btn" title="Spray (S)"><i data-lucide="spray-can" class="w-3.5 h-3.5"></i><span class="rail-key">S</span></button>
+                        <button onclick="setStudioTool('dither')" data-tool="dither" class="rail-btn" title="Bayer Dither Brush"><i data-lucide="grid-2x2" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="setStudioTool('shade')" data-tool="shade" class="rail-btn" title="Shade Light/Dark (D)"><i data-lucide="sun-moon" class="w-3.5 h-3.5"></i><span class="rail-key">D</span></button>
+                        <button onclick="setStudioTool('line')" data-tool="line" class="rail-btn" title="Line (L)"><i data-lucide="minus" class="w-3.5 h-3.5"></i><span class="rail-key">L</span></button>
+                        <button onclick="setStudioTool('rect')" data-tool="rect" class="rail-btn" title="Rectangle (U)"><i data-lucide="square" class="w-3.5 h-3.5"></i><span class="rail-key">U</span></button>
+                        <button onclick="setStudioTool('rect-filled')" data-tool="rect-filled" class="rail-btn" title="Filled Rectangle"><i data-lucide="square-dot" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="setStudioTool('ellipse')" data-tool="ellipse" class="rail-btn" title="Ellipse (O)"><i data-lucide="circle" class="w-3.5 h-3.5"></i><span class="rail-key">O</span></button>
+                        <button onclick="setStudioTool('ellipse-filled')" data-tool="ellipse-filled" class="rail-btn" title="Filled Ellipse"><i data-lucide="circle-dot" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="setStudioTool('marquee')" data-tool="marquee" class="rail-btn" title="Marquee Select (M)"><i data-lucide="box-select" class="w-3.5 h-3.5"></i><span class="rail-key">M</span></button>
+                        <button onclick="setStudioTool('wand')" data-tool="wand" class="rail-btn" title="Magic Wand (W)"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i><span class="rail-key">W</span></button>
+                        <button onclick="setStudioTool('move')" data-tool="move" class="rail-btn" title="Move (V)"><i data-lucide="move" class="w-3.5 h-3.5"></i><span class="rail-key">V</span></button>
+                        <button onclick="setStudioTool('hand')" data-tool="hand" class="rail-btn" title="Pan (H / Space)"><i data-lucide="hand" class="w-3.5 h-3.5"></i><span class="rail-key">H</span></button>
+                        <button onclick="setStudioTool('lasso')" data-tool="lasso" class="rail-btn" title="Freehand Lasso Select (Q)"><i data-lucide="lasso" class="w-3.5 h-3.5"></i><span class="rail-key">Q</span></button>
+                        <button onclick="setStudioTool('curve')" data-tool="curve" class="rail-btn" title="Curved Pixel Line (C)"><i data-lucide="spline" class="w-3.5 h-3.5"></i><span class="rail-key">C</span></button>
+                        <button onclick="setStudioTool('jumble')" data-tool="jumble" class="rail-btn" title="Jumble Texture Brush (J)"><i data-lucide="dices" class="w-3.5 h-3.5"></i><span class="rail-key">J</span></button>
+                        <button onclick="setStudioTool('stamp')" data-tool="stamp" class="rail-btn" title="Custom Stamp Brush (T)"><i data-lucide="stamp" class="w-3.5 h-3.5"></i><span class="rail-key">T</span></button>
+                    </div>
+                </aside>
+
+                <!-- CENTER: PIXEL CANVAS VIEWPORT -->
+                <main id="studio-viewport" class="flex-1 relative overflow-hidden flex items-center justify-center cursor-crosshair" style="background: var(--bg-viewport);">
+                    <div id="selection-bar" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 panel rounded-full px-3 py-1 flex items-center gap-2 shadow-xl">
+                        <span class="text-[11px] font-semibold text-indigo-400">Selection</span>
+                        <button onclick="copySelection()" class="px-2 py-0.5 rounded-full surface text-[10px]">Copy</button>
+                        <button onclick="pasteSelection()" class="px-2 py-0.5 rounded-full surface text-[10px]">Paste</button>
+                        <button onclick="deleteSelectionContent()" class="px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 text-[10px]">Delete</button>
+                        <button onclick="makeStampFromSelection()" class="px-2 py-0.5 rounded-full bg-emerald-600/30 text-emerald-300 text-[10px]">Stamp</button>
+                        <button onclick="cropToSelection()" class="px-2 py-0.5 rounded-full surface text-[10px]">Crop</button>
+                        <button onclick="clearSelection()" class="px-2.5 py-0.5 rounded-full text-white text-[10px]" style="background: var(--accent);">Done</button>
+                    </div>
+
+                    <div id="canvas-stage" class="relative shadow-2xl checkerboard rounded-sm" style="transform-origin: 0 0;">
+                        <img id="img-ref-trace" class="hidden absolute inset-0 w-full h-full object-contain pointer-events-none pixelated" style="opacity: 0.35;">
+                        <canvas id="cnv-studio-display" class="pixelated block relative z-10"></canvas>
+                        <canvas id="cnv-studio-overlay" class="pixelated absolute inset-0 pointer-events-none z-20"></canvas>
+                    </div>
+                </main>
+
+                <!-- RESIZER: INSPECTOR WIDTH -->
+                <div id="resizer-inspector" class="hidden md:block w-1.5 cursor-col-resize hover:bg-indigo-500/60 transition flex-shrink-0 z-30" title="Drag to resize panel"></div>
+                <!-- COMPACT ZERO-SCROLL RIGHT INSPECTOR -->
+                <aside id="dock-inspector" class="w-64 panel border-y-0 border-r-0 flex flex-col p-2.5 gap-2 overflow-y-auto custom-scrollbar min-h-0 flex-shrink-0">
+                    <div class="space-y-2">
+                        <!-- Live Preview -->
+                        <div id="tut-preview-box" draggable="true" data-panel-id="tut-preview-box" class="inspector-card surface rounded-xl overflow-hidden">
+                            <div class="panel-hdr">
+                                <span class="flex items-center gap-1"><i data-lucide="grip-vertical" class="w-3 h-3 opacity-60"></i> Preview</span>
+                                <div class="panel-win-btns">
+                                    <button onclick="toggleMinimizePanel('body-preview', this)" class="panel-win-btn" title="Minimize">─</button>
+                                    <button onclick="closeDockPanel('tut-preview-box')" class="panel-win-btn close" title="Close">×</button>
+                                </div>
+                            </div>
+                            <div id="body-preview" class="p-2 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] text-muted">Playback</span>
+                                <div class="flex items-center gap-1">
+                                    <button onclick="openBigPreviewModal('studio')" class="p-1 rounded surface text-[10px]" title="Expand Preview"><i data-lucide="maximize-2" class="w-3 h-3"></i></button>
+                                    <button onclick="toggleStudioPreviewPlay()" id="btn-studio-play" class="px-2 py-0.5 rounded text-white font-semibold" style="background: var(--accent);" title="Play/Pause (Enter)"><i data-lucide="play" class="w-3 h-3"></i></button>
+                                    <select id="sel-preview-dir" class="input-box rounded px-1 py-0.5 text-[10px]">
+                                        <option value="forward">Loop</option>
+                                        <option value="pingpong">PingPong</option>
+                                        <option value="reverse">Reverse</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="w-full h-20 checkerboard rounded-lg border border-theme flex items-center justify-center overflow-hidden">
+                                <canvas id="cnv-studio-preview" class="pixelated max-w-full max-h-full" style="width:76px;height:76px;"></canvas>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- Color Picker -->
+                        <div id="tut-color-box" draggable="true" data-panel-id="tut-color-box" class="inspector-card surface rounded-xl overflow-hidden">
+                            <div class="panel-hdr">
+                                <span class="flex items-center gap-1"><i data-lucide="grip-vertical" class="w-3 h-3 opacity-60"></i> Color</span>
+                                <div class="panel-win-btns">
+                                    <button onclick="toggleMinimizePanel('body-color', this)" class="panel-win-btn" title="Minimize">─</button>
+                                    <button onclick="closeDockPanel('tut-color-box')" class="panel-win-btn close" title="Close">×</button>
+                                </div>
+                            </div>
+                            <div id="body-color" class="p-2 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="relative w-10 h-10 flex-shrink-0">
+                                    <div id="swatch-bg" onclick="swapFgBg()" class="w-6 h-6 rounded border-2 border-gray-400 absolute bottom-0 right-0 cursor-pointer shadow" style="background:#ffffff"></div>
+                                    <div id="swatch-fg" class="w-6 h-6 rounded border-2 border-white absolute top-0 left-0 shadow z-10" style="background:#6366f1"></div>
+                                </div>
+                                <div class="flex-1 min-w-0 space-y-1">
+                                    <div class="flex items-center gap-1">
+                                        <input type="text" id="input-hex" value="#6366f1" maxlength="7" class="w-full input-box rounded px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                                        <button onclick="swapFgBg()" class="p-1 rounded surface" title="Swap FG/BG (X)"><i data-lucide="arrow-left-right" class="w-3 h-3"></i></button>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[9px] text-muted">A</span>
+                                        <input type="range" id="input-fg-alpha" min="0" max="255" value="255" class="flex-1 min-w-0 h-1">
+                                        <span id="lbl-fg-alpha" class="font-mono text-[9px] w-6 text-right">255</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="sv-box" class="sv-picker border border-theme">
+                                <canvas id="sv-canvas" width="210" height="92" class="w-full h-full block"></canvas>
+                                <div id="sv-cursor" class="w-2.5 h-2.5 rounded-full border-2 border-white shadow pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"></div>
+                            </div>
+                            <input type="range" id="hue-slider" min="0" max="360" value="239" class="w-full h-1.5 rounded appearance-none cursor-pointer" style="background: linear-gradient(to right, #ff0000 0%, #ffff00 17%, #00ff00 33%, #00ffff 50%, #0000ff 67%, #ff00ff 83%, #ff0000 100%);">
+                            </div>
+                        </div>
+
+                        <!-- Auto-Color & Gradients Palette -->
+                        <div id="tut-palette-box" draggable="true" data-panel-id="tut-palette-box" class="inspector-card surface rounded-xl overflow-hidden">
+                            <div class="panel-hdr">
+                                <span class="flex items-center gap-1"><i data-lucide="grip-vertical" class="w-3 h-3 opacity-60"></i> Palette</span>
+                                <div class="panel-win-btns">
+                                    <button onclick="toggleMinimizePanel('body-palette', this)" class="panel-win-btn" title="Minimize">─</button>
+                                    <button onclick="closeDockPanel('tut-palette-box')" class="panel-win-btn close" title="Close">×</button>
+                                </div>
+                            </div>
+                            <div id="body-palette" class="p-2 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-1 text-[10px] text-muted cursor-pointer" title="Indexed Mode: editing a swatch updates matching pixels everywhere"><input type="checkbox" id="chk-indexed-mode" class="w-3 h-3 rounded"> Indexed</label>
+                                <div class="flex items-center gap-0.5">
+                                    <button onclick="addFgToPalette()" class="p-1 rounded hover:bg-white/10 text-emerald-400" title="Add FG Color"><i data-lucide="plus" class="w-3 h-3"></i></button>
+                                    <button onclick="generateDarkGradientRamp()" class="p-1 rounded hover:bg-white/10 text-amber-400" title="Auto Dark→Light Gradient Ramp from FG"><i data-lucide="sparkles" class="w-3 h-3"></i></button>
+                                    <button onclick="autoPaletteWithGradients()" class="p-1 rounded hover:bg-white/10 text-sky-400" title="Auto-Extract Colors + Gradients from Image"><i data-lucide="wand-2" class="w-3 h-3"></i></button>
+                                </div>
+                            </div>
+                            <select id="sel-palette-preset" class="w-full input-box rounded px-1.5 py-0.5 text-[10px]">
+                                <option value="endesga32">Endesga 32</option>
+                                <option value="pico8">PICO-8 (16)</option>
+                                <option value="db32">DawnBringer 32</option>
+                                <option value="sweetie16">Sweetie 16</option>
+                                <option value="gameboy">GameBoy (4)</option>
+                                <option value="mono">Grayscale (16)</option>
+                            </select>
+                            <div id="palette-grid" class="grid grid-cols-8 gap-1 p-1 input-box rounded-lg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Compact Bottom Actions (No Scroll!) -->
+                    <div class="grid grid-cols-2 gap-1.5 pt-1">
+                        <button onclick="openResizeModal()" class="py-1 px-2 rounded surface hover:opacity-90 text-[10px] font-semibold flex items-center justify-center gap-1"><i data-lucide="scaling" class="w-3 h-3"></i> Resize</button>
+                        <button onclick="openCanvasExtrasModal()" class="py-1 px-2 rounded surface hover:opacity-90 text-[10px] font-semibold flex items-center justify-center gap-1"><i data-lucide="sliders-horizontal" class="w-3 h-3"></i> Ref &amp; FX</button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- RESIZER: TIMELINE HEIGHT -->
+            <div id="resizer-timeline" class="h-1.5 cursor-row-resize hover:bg-indigo-500/60 transition flex-shrink-0 z-30" title="Drag to resize timeline"></div>
+            <!-- BOTTOM TIMELINE -->
+            <div id="dock-timeline" class="h-44 panel border-x-0 border-b-0 flex flex-col flex-shrink-0 transition-all">
+                <div class="px-3 py-1 border-b border-theme flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleTimelineCollapse()" class="p-0.5 rounded hover:bg-white/10 text-muted" title="Collapse/Expand Timeline"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Timeline</span><button onclick="closeDockPanel('dock-timeline')" class="panel-win-btn close ml-1" title="Close Timeline">×</button>
+                        <div class="flex items-center gap-1 border-l border-theme pl-2">
+                            <button onclick="addLayer()" class="px-2 py-0.5 rounded surface text-[10px] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3 h-3 text-emerald-400"></i> Layer</button>
+                            <button onclick="duplicateLayer()" class="p-1 rounded surface" title="Duplicate Layer"><i data-lucide="copy" class="w-3 h-3"></i></button>
+                            <button onclick="mergeLayerDown()" class="p-1 rounded surface" title="Merge Down"><i data-lucide="arrow-down-to-line" class="w-3 h-3"></i></button>
+                            <button onclick="deleteActiveLayer()" class="p-1 rounded surface hover:text-red-400" title="Delete Layer"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                        </div>
+                        <div class="flex items-center gap-1 border-l border-theme pl-2">
+                            <button onclick="addFrame(false)" class="px-2 py-0.5 rounded surface text-[10px] font-medium flex items-center gap-1"><i data-lucide="plus" class="w-3 h-3 text-indigo-400"></i> Frame</button>
+                            <button onclick="addFrame(true)" class="px-2 py-0.5 rounded surface text-[10px] font-medium flex items-center gap-1"><i data-lucide="copy-plus" class="w-3 h-3 text-sky-400"></i> Dup Frame</button>
+                            <button onclick="deleteActiveFrame()" class="p-1 rounded surface hover:text-red-400" title="Delete Frame"><i data-lucide="x" class="w-3 h-3"></i></button>
+                            <button onclick="openTagModal()" class="px-2 py-0.5 rounded surface text-[10px] font-medium text-amber-400 flex items-center gap-1"><i data-lucide="tag" class="w-3 h-3"></i> Tag</button>
+                            <button onclick="linkCelToNextFrame()" class="px-2 py-0.5 rounded surface text-[10px] font-medium text-emerald-400 flex items-center gap-1" title="Link Active Cel to Next Frame"><i data-lucide="link" class="w-3 h-3"></i> Link</button>
+                            <button onclick="tweenToNextFrame()" class="px-2 py-0.5 rounded surface text-[10px] font-medium text-sky-400 flex items-center gap-1" title="Generate smooth motion frames between current &amp; next frame"><i data-lucide="wand" class="w-3 h-3"></i> Tween</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 text-[10px]">
+                        <select id="sel-layer-blend" class="input-box rounded px-1.5 py-0.5">
+                            <option value="source-over">Normal</option><option value="multiply">Multiply</option><option value="screen">Screen</option><option value="overlay">Overlay</option><option value="darken">Darken</option><option value="lighten">Lighten</option><option value="difference">Difference</option>
+                        </select>
+                        <div class="flex items-center gap-1"><span class="text-muted">Op:</span><input type="range" id="input-layer-opacity" min="0" max="100" value="100" class="w-14 h-1"><span id="lbl-layer-opacity" class="font-mono w-7">100%</span></div>
+                        <div class="flex items-center gap-1 border-l border-theme pl-2"><span class="text-muted">ms:</span><input type="number" id="input-frame-duration" min="20" max="5000" step="10" value="120" class="w-12 input-box rounded px-1 py-0.5 font-mono"></div>
+                    </div>
+                </div>
+                <div id="timeline-body" class="flex-1 flex overflow-hidden">
+                    <div id="timeline-layers-col" class="w-48 border-r border-theme overflow-y-auto custom-scrollbar flex-shrink-0"></div>
+                    <div id="timeline-cels-scroll" class="flex-1 overflow-auto custom-scrollbar relative">
+                        <div id="timeline-tags-bar" class="h-4 flex items-center border-b border-theme sticky top-0 z-20" style="background: var(--bg-panel);"></div>
+                        <div id="timeline-frame-headers" class="h-6 flex items-center border-b border-theme sticky top-4 z-20" style="background: var(--bg-surface);"></div>
+                        <div id="timeline-cel-rows"></div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="px-3 py-0.5 panel border-x-0 border-b-0 flex items-center justify-between text-[10px] text-muted font-mono flex-shrink-0">
+                <div class="flex items-center gap-4"><span id="status-coords">X: 0, Y: 0</span><span id="status-size">32×32</span><span id="status-tool">Tool: Pencil</span><span id="status-cel">Layer 1 • Frame 1</span></div>
+                <div class="hidden sm:block">Right-click: BG • Alt+Click: Pick • Space+Drag: Pan • Tab: Zen Mode</div>
+            </footer>
+        </section>
+</div>
+<!-- ANDROID-STYLE MOBILE BOTTOM NAVIGATION BAR -->
+    <nav id="android-bottom-nav" class="md:hidden panel border-x-0 border-b-0 px-2 py-1.5 flex items-center justify-around z-40 flex-shrink-0">
+        <a href="index.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="home" class="w-4 h-4"></i><span>Home</span></a>
+        <a href="studio.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-indigo-400"><i data-lucide="palette" class="w-4 h-4"></i><span>Studio</span></a>
+        <a href="slicer.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="scissors" class="w-4 h-4"></i><span>Slicer</span></a>
+        <a href="vault.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="folder-heart" class="w-4 h-4"></i><span>Vault</span></a>
+        <a href="stacker.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="box" class="w-4 h-4"></i><span>3D</span></a>
+        <a href="tilemap.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="grid" class="w-4 h-4"></i><span>Tiles</span></a>
+        <a href="flipbook.html" class="flex flex-col items-center gap-0.5 text-[10px] font-semibold text-muted hover:text-white"><i data-lucide="film" class="w-4 h-4"></i><span>Flipbook</span></a>
+    </nav>
+<div id="toast-container" class="fixed bottom-8 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+<div id="modal-projects" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Saved Projects (Local Storage)</h3><button onclick="closeModal('modal-projects')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="flex gap-2"><input type="text" id="input-rename-project" class="flex-1 input-box rounded-lg px-2.5 py-1.5 text-xs"><button onclick="renameCurrentProject()" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold text-xs">Rename</button></div>
+            <div id="projects-list" class="max-h-60 overflow-y-auto custom-scrollbar space-y-2"></div>
+            <div class="flex justify-between pt-2 border-t border-theme">
+                <div class="flex gap-1.5"><button onclick="saveAsNewProject()" class="px-3 py-1.5 rounded-lg surface text-xs font-semibold">Save As Copy</button><button onclick="clearAllLocalStorageData()" class="px-3 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-semibold">Wipe Storage</button></div>
+                <button onclick="closeModal('modal-projects')" class="px-3 py-1.5 rounded-lg surface text-xs">Close</button>
+            </div>
+        </div>
+    </div>
+
+<div id="modal-new-sprite" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">New Sprite</h3><button onclick="closeModal('modal-new-sprite')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] text-muted block mb-1">Width</label><input type="number" id="new-w" value="32" min="4" max="256" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div>
+                <div><label class="text-[11px] text-muted block mb-1">Height</label><input type="number" id="new-h" value="32" min="4" max="256" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                <button onclick="setNewDims(16,16)" class="px-2 py-1 rounded surface text-[10px]">16×16</button>
+                <button onclick="setNewDims(24,24)" class="px-2 py-1 rounded surface text-[10px]">24×24</button>
+                <button onclick="setNewDims(32,32)" class="px-2 py-1 rounded surface text-[10px]">32×32</button>
+                <button onclick="setNewDims(48,48)" class="px-2 py-1 rounded surface text-[10px]">48×48</button>
+                <button onclick="setNewDims(64,64)" class="px-2 py-1 rounded surface text-[10px]">64×64</button>
+                <button onclick="setNewDims(128,128)" class="px-2 py-1 rounded surface text-[10px]">128×128</button>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeModal('modal-new-sprite')" class="px-3 py-1.5 rounded surface text-xs">Cancel</button>
+                <button onclick="confirmNewSprite()" class="px-4 py-1.5 rounded bg-indigo-600 text-white font-semibold text-xs">Create</button>
+            </div>
+        </div>
+    </div>
+
+<div id="modal-shortcuts" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-md p-5 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Keyboard Shortcuts</h3><button onclick="closeModal('modal-shortcuts')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
+                <div><kbd class="px-1 input-box rounded font-mono">B / E</kbd> Pencil / Eraser</div>
+                <div><kbd class="px-1 input-box rounded font-mono">I / Alt</kbd> Eyedropper</div>
+                <div><kbd class="px-1 input-box rounded font-mono">G / R</kbd> Bucket / Replace</div>
+                <div><kbd class="px-1 input-box rounded font-mono">K / S / D</kbd> Gradient / Spray / Shade</div>
+                <div><kbd class="px-1 input-box rounded font-mono">L / U / O</kbd> Line / Rect / Oval</div>
+                <div><kbd class="px-1 input-box rounded font-mono">M / W</kbd> Marquee / Wand</div>
+                <div><kbd class="px-1 input-box rounded font-mono">V / H</kbd> Move / Pan</div>
+                <div><kbd class="px-1 input-box rounded font-mono">X / Tab</kbd> Swap Color / Zen Mode</div>
+            </div>
+        </div>
+    </div>
+
+<div id="tutorial-card" class="hidden fixed bottom-12 left-1/2 -translate-x-1/2 z-[70] w-full max-w-md px-4">
+        <div class="panel border-2 border-amber-500/70 rounded-2xl p-4 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between">
+                <span id="tut-step-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] uppercase tracking-wider">Quest 1 / 5</span>
+                <button onclick="endTutorial()" class="text-[11px] text-muted hover:text-white">Skip Tutorial</button>
+            </div>
+            <div>
+                <h3 id="tut-title" class="text-sm font-bold text-white">Welcome to SpriteForge!</h3>
+                <p id="tut-desc" class="text-xs text-muted mt-1 leading-relaxed"></p>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+                <button onclick="prevTutorialStep()" id="tut-prev" class="px-3 py-1 rounded-lg surface text-xs font-medium">Back</button>
+                <button onclick="nextTutorialStep()" id="tut-next" class="px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs">Next Quest →</button>
+            </div>
+        </div>
+    </div>
+
+<div id="modal-canvas-extras" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Reference Image &amp; Color FX</h3><button onclick="closeModal('modal-canvas-extras')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="space-y-3">
+                <div class="surface rounded-lg p-3 space-y-2">
+                    <div class="text-xs font-semibold">Tracing Reference Image</div>
+                    <div class="flex gap-2">
+                        <button onclick="document.getElementById('ref-trace-input').click()" class="flex-1 py-1.5 rounded bg-indigo-600 text-white text-xs font-semibold">Load Image</button>
+                        <button onclick="clearRefImage()" class="px-3 py-1.5 rounded surface text-xs">Clear</button>
+                        <input type="file" id="ref-trace-input" accept="image/*" class="hidden">
+                    </div>
+                    <div class="flex items-center gap-2"><span class="text-[10px] text-muted">Opacity</span><input type="range" id="ref-opacity" min="5" max="90" value="35" class="flex-1 h-1"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="trimTransparentCanvas(); closeModal('modal-canvas-extras');" class="py-2 rounded surface text-xs font-semibold">Trim Alpha</button>
+                    <button onclick="closeModal('modal-canvas-extras'); openAdjustModal();" class="py-2 rounded surface text-xs font-semibold">Hue / Sat / Lit</button>
+                    <button onclick="applyColorFX('invert')" class="py-2 rounded surface text-xs font-semibold">Invert Colors</button>
+                    <button onclick="applyColorFX('grayscale')" class="py-2 rounded surface text-xs font-semibold">Grayscale</button>
+                    <button onclick="generateNormalMapLayer(); closeModal('modal-canvas-extras');" class="py-2 rounded bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 text-xs font-semibold col-span-2">Generate 2D Normal Map Layer</button>
+                    <div class="col-span-2 surface rounded-lg p-2 flex items-center gap-2">
+                        <span class="text-[10px] text-muted">Rotate °</span>
+                        <input type="number" id="inp-rot-angle" value="45" min="-180" max="180" class="w-16 input-box rounded px-1.5 py-1 font-mono text-xs">
+                        <button onclick="rotateActiveCelArbitrary(); closeModal('modal-canvas-extras');" class="flex-1 py-1 rounded bg-indigo-600 text-white text-xs font-semibold">Rotate</button>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+<div id="modal-resize" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Resize / Scale Canvas</h3><button onclick="closeModal('modal-resize')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-[11px] text-muted block mb-1">Width</label><input type="number" id="resize-w" value="32" min="4" max="256" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div>
+                <div><label class="text-[11px] text-muted block mb-1">Height</label><input type="number" id="resize-h" value="32" min="4" max="256" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div>
+            </div>
+            <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" id="resize-scale-pixels" class="w-3.5 h-3.5 rounded"> Scale existing pixel art</label>
+            <div class="flex justify-end gap-2"><button onclick="closeModal('modal-resize')" class="px-3 py-1.5 rounded surface text-xs">Cancel</button><button onclick="confirmResizeCanvas()" class="px-4 py-1.5 rounded bg-indigo-600 text-white font-semibold text-xs">Apply</button></div>
+        </div>
+    </div>
+
+<div id="modal-export" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Export Sprite</h3><button onclick="closeModal('modal-export')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="space-y-3">
+                <div><label class="text-[11px] text-muted block mb-1">Scale</label><select id="export-scale" class="w-full input-box rounded px-2.5 py-1.5"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select></div>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="exportCurrentFramePng()" class="w-full py-2 px-3 rounded-lg surface flex items-center justify-between text-left"><div><div class="font-semibold">Current Frame (PNG)</div><div class="text-[10px] text-muted">Flattened visible layers</div></div><i data-lucide="image" class="w-4 h-4 text-indigo-400"></i></button>
+                    <button onclick="exportAnimatedGif()" class="w-full py-2 px-3 rounded-lg surface flex items-center justify-between text-left"><div><div class="font-semibold">Animated GIF (.gif)</div><div class="text-[10px] text-muted">All frames with transparency</div></div><i data-lucide="film" class="w-4 h-4 text-amber-400"></i></button>
+                    <button onclick="exportSpriteSheetZip()" class="w-full py-2 px-3 rounded-lg surface flex items-center justify-between text-left"><div><div class="font-semibold">Sprite Sheet PNG + JSON (ZIP)</div><div class="text-[10px] text-muted">Horizontal strip + metadata</div></div><i data-lucide="layout-grid" class="w-4 h-4 text-emerald-400"></i></button>
+                    <button onclick="exportAsepriteBinary()" class="w-full py-2 px-3 rounded-lg surface flex items-center justify-between text-left"><div><div class="font-semibold">Aseprite Binary (.aseprite)</div><div class="text-[10px] text-muted">Multi-layer &amp; multi-frame native format</div></div><i data-lucide="file-code" class="w-4 h-4 text-sky-400"></i></button>
+                    <button onclick="exportSfProjectFile()" class="w-full py-2 px-3 rounded-lg surface flex items-center justify-between text-left"><div><div class="font-semibold">SpriteForge Project (.sprf)</div><div class="text-[10px] text-muted">Native SpriteForge project file</div></div><i data-lucide="save" class="w-4 h-4 text-purple-400"></i></button>
+                    <button onclick="exportAndroidCapacitorBundle()" class="w-full py-2 px-3 rounded-lg bg-emerald-600/15 border border-emerald-500/40 flex items-center justify-between text-left"><div><div class="font-semibold text-emerald-300">Android App / Capacitor Bundle (.zip)</div><div class="text-[10px] text-muted">index.html + manifest.json + sw.js + capacitor.config.json</div></div><i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div id="modal-adjust" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Hue / Saturation / Brightness</h3><button onclick="closeModal('modal-adjust')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="space-y-3">
+                <div><div class="flex justify-between text-[11px]"><span>Hue</span><span id="lbl-adj-hue">0°</span></div><input type="range" id="adj-hue" min="-180" max="180" value="0" class="w-full"></div>
+                <div><div class="flex justify-between text-[11px]"><span>Saturation</span><span id="lbl-adj-sat">0%</span></div><input type="range" id="adj-sat" min="-100" max="100" value="0" class="w-full"></div>
+                <div><div class="flex justify-between text-[11px]"><span>Lightness</span><span id="lbl-adj-lit">0%</span></div><input type="range" id="adj-lit" min="-100" max="100" value="0" class="w-full"></div>
+            </div>
+            <div class="flex justify-end gap-2"><button onclick="closeModal('modal-adjust')" class="px-3 py-1.5 rounded surface text-xs">Cancel</button><button onclick="applyHueSatAdjustment()" class="px-4 py-1.5 rounded bg-indigo-600 text-white font-semibold text-xs">Apply</button></div>
+        </div>
+    </div>
+
+<div id="modal-tag" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Add Animation Tag</h3><button onclick="closeModal('modal-tag')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+            <div class="space-y-3">
+                <div><label class="text-[11px] text-muted block mb-1">Name</label><input type="text" id="tag-name" value="Idle" class="w-full input-box rounded px-2.5 py-1.5"></div>
+                <div class="grid grid-cols-2 gap-2"><div><label class="text-[11px] text-muted block mb-1">From</label><input type="number" id="tag-from" value="1" min="1" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div><div><label class="text-[11px] text-muted block mb-1">To</label><input type="number" id="tag-to" value="1" min="1" class="w-full input-box rounded px-2.5 py-1.5 font-mono"></div></div>
+                <div><label class="text-[11px] text-muted block mb-1">Color</label><input type="color" id="tag-color" value="#6366f1" class="w-full h-8 rounded bg-transparent"></div>
+            </div>
+            <div class="flex justify-end gap-2"><button onclick="closeModal('modal-tag')" class="px-3 py-1.5 rounded surface text-xs">Cancel</button><button onclick="confirmAddTag()" class="px-4 py-1.5 rounded bg-indigo-600 text-white font-semibold text-xs">Save</button></div>
+        </div>
+    </div>
+
+<!-- Blockbench-Style Editable UI Layout Modal -->
+    <div id="modal-layout" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4">
+        <div class="panel rounded-xl w-full max-w-sm p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-4 h-4 text-indigo-400"></i> Customize UI Layout</h3>
+                <button onclick="closeModal('modal-layout')" class="text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="space-y-2.5 text-xs">
+                <div class="surface rounded-lg p-3 space-y-2">
+                    <div class="font-semibold text-muted text-[10px] uppercase">Dock Positions</div>
+                    <button onclick="toggleSwapSides()" class="w-full py-1.5 px-3 rounded input-box hover:opacity-90 flex items-center justify-between">
+                        <span>Swap Left &amp; Right Panels</span><i data-lucide="arrow-left-right" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    </button>
+                    <button onclick="toggleToolsOrientation()" class="w-full py-1.5 px-3 rounded input-box hover:opacity-90 flex items-center justify-between">
+                        <span>Toggle Tools (1-Col / 2-Col)</span><i data-lucide="columns-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    </button>
+                </div>
+                <div class="surface rounded-lg p-3 space-y-2">
+                    <div class="font-semibold text-muted text-[10px] uppercase">Visible Panels</div>
+                    <label class="flex items-center justify-between cursor-pointer"><span>Tools Rail</span><input type="checkbox" id="chk-vis-tools" checked onchange="togglePanelVis('dock-tools', this.checked)"></label>
+                    <label class="flex items-center justify-between cursor-pointer"><span>Preview Window</span><input type="checkbox" id="chk-vis-preview" checked onchange="togglePanelVis('tut-preview-box', this.checked)"></label>
+                    <label class="flex items-center justify-between cursor-pointer"><span>Color Picker</span><input type="checkbox" id="chk-vis-color" checked onchange="togglePanelVis('tut-color-box', this.checked)"></label>
+                    <label class="flex items-center justify-between cursor-pointer"><span>Palette &amp; Gradients</span><input type="checkbox" id="chk-vis-palette" checked onchange="togglePanelVis('tut-palette-box', this.checked)"></label>
+                    <label class="flex items-center justify-between cursor-pointer"><span>Timeline &amp; Layers</span><input type="checkbox" id="chk-vis-timeline" checked onchange="togglePanelVis('dock-timeline', this.checked)"></label>
+                </div>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-theme">
+                <button onclick="resetUiLayout()" class="px-3 py-1.5 rounded surface text-xs text-amber-300">Reset Default</button>
+                <button onclick="closeModal('modal-layout')" class="px-4 py-1.5 rounded bg-indigo-600 text-white font-semibold text-xs">Done</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/studio.js"></script>
+<!-- Big Expandable Preview Modal -->
+    <div id="modal-big-preview" class="hidden fixed inset-0 bg-black/80 z-[80] flex items-center justify-center p-4">
+        <div class="panel rounded-2xl w-full max-w-lg p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="maximize-2" class="w-4 h-4 text-indigo-400"></i> Large Preview</h3>
+                <button onclick="closeBigPreviewModal()" class="text-muted hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="w-full h-80 checkerboard rounded-xl border border-theme flex items-center justify-center overflow-hidden">
+                <canvas id="cnv-big-preview" width="320" height="320" class="pixelated max-w-full max-h-full"></canvas>
+            </div>
+            <div class="flex items-center justify-between text-xs text-muted">
+                <span>Live synchronized preview</span>
+                <button onclick="closeBigPreviewModal()" class="px-4 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold">Close</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

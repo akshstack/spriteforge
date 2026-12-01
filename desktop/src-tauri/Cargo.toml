@@ -1,0 +1,21 @@
+[package]
+name = "spriteforge-studio"
+version = "1.0.0"
+description = "SpriteForge Studio - Pixel Art, 3D Sprite-Stacker, Flipbook & Tilemap Workstation"
+authors = ["SpriteForge"]
+edition = "2021"
+
+[lib]
+name = "spriteforge_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
