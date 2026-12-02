@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main, master ]
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
@@ -20,10 +23,12 @@ jobs:
       - name: Build Debug APK
         working-directory: android
         run: gradle assembleDebug
+      - name: Rename APK for Release
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SpriteForge-Android.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SpriteForge-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: release-android
+          path: SpriteForge-Android.apk
 
   build-desktop:
     strategy:
@@ -31,8 +36,11 @@ jobs:
       matrix:
         include:
           - platform: ubuntu-22.04
+            os_name: linux
           - platform: windows-latest
+            os_name: windows
           - platform: macos-latest
+            os_name: macos
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -48,7 +56,47 @@ jobs:
       - name: Install Tauri CLI
         working-directory: desktop
         run: npm install
+      - name: Generate Platform Icons
+        working-directory: desktop
+        run: npx tauri icon src-tauri/icons/icon.png
       - name: Build Desktop Installer
-        uses: tauri-apps/tauri-action@v0
+        working-directory: desktop
+        run: npm run build
+      - name: Collect Linux Installers
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          mkdir -p dist-release
+          find desktop/src-tauri/target/release/bundle -type f \( -name "*.AppImage" -o -name "*.deb" \) -exec cp {} dist-release/ \;
+      - name: Collect Windows Installers
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-release | Out-Null
+          Get-ChildItem -Path desktop/src-tauri/target/release/bundle -Recurse -Include *.exe,*.msi | Copy-Item -Destination dist-release/
+      - name: Collect macOS Installers
+        if: matrix.platform == 'macos-latest'
+        run: |
+          mkdir -p dist-release
+          find desktop/src-tauri/target/release/bundle -type f -name "*.dmg" -exec cp {} dist-release/ \;
+      - uses: actions/upload-artifact@v4
         with:
-          projectPath: desktop
+          name: release-${{ matrix.os_name }}
+          path: dist-release/*
+
+  publish-release:
+    needs: [build-android-apk, build-desktop]
+    if: always() && (needs.build-android-apk.result == 'success' || needs.build-desktop.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all-releases
+          merge-multiple: true
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: SpriteForge Studio v1.0.0
+          body: |
+            Direct installers for **Windows** (`.exe`/`.msi`), **macOS** (`.dmg`), **Linux** (`.AppImage`/`.deb`), and **Android** (`.apk`).
+          files: all-releases/*

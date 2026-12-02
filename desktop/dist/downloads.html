@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>SpriteForge Studio — Downloads</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body class="h-screen w-screen flex flex-col select-none text-xs" data-theme="midnight">
+    <header class="panel px-3 py-1.5 flex items-center justify-between border-x-0 border-t-0 z-40 flex-shrink-0 gap-2 flex-wrap">
+        <div class="flex items-center gap-3 flex-wrap">
+            <a href="index.html" class="flex items-center gap-2 hover:opacity-90 transition">
+                <div class="p-1.5 rounded-lg text-white shadow" style="background: var(--accent);"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                <span class="text-sm font-bold tracking-tight">SpriteForge</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-1 input-box p-0.5 rounded-lg">
+                <a href="index.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="home" class="w-3.5 h-3.5"></i> Home</a>
+                <a href="studio.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Studio</a>
+                <a href="slicer.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Slicer</a>
+                <a href="vault.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="folder-heart" class="w-3.5 h-3.5"></i> Vault</a>
+                <a href="stacker.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="box" class="w-3.5 h-3.5"></i> 3D Stacker</a>
+                <a href="tilemap.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="grid" class="w-3.5 h-3.5"></i> Tilemap</a>
+                <a href="flipbook.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-muted hover:opacity-90"><i data-lucide="film" class="w-3.5 h-3.5"></i> Flipbook</a>
+                <a href="downloads.html" class="tab-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 transition text-white shadow" style="background: var(--accent);"><i data-lucide="download" class="w-3.5 h-3.5"></i> Downloads</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-2">
+            <select id="sel-ui-theme" class="input-box rounded-lg px-2 py-1 text-[11px] font-medium" title="UI Theme">
+                <option value="midnight">Midnight</option>
+                <option value="aseprite">Aseprite Classic</option>
+                <option value="nord">Nordic</option>
+                <option value="light">Daylight</option>
+            </select>
+            <a href="studio.html" class="px-3 py-1 rounded-lg text-white font-semibold flex items-center gap-1.5 shadow" style="background: var(--accent);">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i> Open Web Studio
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10">
+        <div class="max-w-5xl mx-auto space-y-8">
+            <!-- Hero Download Banner (Software-style OS detection) -->
+            <div class="panel rounded-2xl p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-3 max-w-xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Version 1.0.0 • Free &amp; 100% Offline
+                    </div>
+                    <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">Download SpriteForge Studio</h1>
+                    <p class="text-sm text-muted">Native installers for Windows, macOS, Linux, and Android—with `.sprf` and `.aseprite` file associations, 3D Sprite-Stacker, and Tiled `.tmx` export.</p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a id="btn-primary-dl" href="#" target="_blank" class="px-5 py-3 rounded-xl text-white font-bold text-sm flex items-center gap-2.5 shadow-lg transition hover:opacity-95" style="background: var(--accent);">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span id="lbl-primary-dl">Download for Windows (.exe)</span>
+                        </a>
+                        <a href="studio.html" class="px-4 py-3 rounded-xl surface hover:opacity-90 font-semibold text-xs flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i> Use in Browser Instead
+                        </a>
+                    </div>
+                    <div id="lbl-os-note" class="text-[11px] text-muted">Detected platform: Windows (64-bit) • Installer (.exe)</div>
+                </div>
+                <div class="surface rounded-2xl p-5 w-full md:w-72 space-y-2.5 border border-theme">
+                    <div class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="github" class="w-4 h-4 text-indigo-400"></i> GitHub Release Source</div>
+                    <p class="text-[11px] text-muted">Set your GitHub <code class="text-indigo-300">username/repo</code> once so every download button points to your latest Release.</p>
+                    <div class="flex gap-1.5">
+                        <input id="gh-repo-input" type="text" placeholder="username/spriteforge-studio" class="input-box rounded-lg px-2.5 py-1.5 text-xs flex-1 min-w-0">
+                        <button onclick="saveGhRepo()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs">Save</button>
+                    </div>
+                    <a id="lnk-all-releases" href="#" target="_blank" class="inline-flex items-center gap-1 text-[11px] text-indigo-400 hover:underline pt-1">
+                        View all releases &amp; checksums <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- All Platforms Grid -->
+            <div class="space-y-3">
+                <h2 class="text-sm font-bold flex items-center gap-2"><i data-lucide="monitor-smartphone" class="w-4 h-4 text-indigo-400"></i> All Platforms</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Windows -->
+                    <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-sky-500/15 text-sky-400"><i data-lucide="monitor" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h3 class="text-base font-bold">Windows</h3>
+                                    <p class="text-[11px] text-muted">Windows 10 / 11 (64-bit)</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-semibold">v1.0.0</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a id="dl-win-exe" href="#" target="_blank" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Installer (.exe)
+                            </a>
+                            <a id="dl-win-msi" href="#" target="_blank" class="py-2 px-3 rounded-xl surface hover:opacity-90 font-semibold text-xs flex items-center gap-1.5">
+                                .MSI
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- macOS -->
+                    <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-slate-500/15 text-slate-200"><i data-lucide="laptop" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h3 class="text-base font-bold">macOS</h3>
+                                    <p class="text-[11px] text-muted">macOS 12+ (Apple Silicon &amp; Intel)</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-slate-500/20 text-slate-300 text-[10px] font-semibold">v1.0.0</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a id="dl-mac-dmg" href="#" target="_blank" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Disk Image (.dmg)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Linux -->
+                    <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-amber-500/15 text-amber-400"><i data-lucide="terminal" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h3 class="text-base font-bold">Linux</h3>
+                                    <p class="text-[11px] text-muted">Ubuntu, Debian, Fedora, Arch (x64)</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-semibold">v1.0.0</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a id="dl-lin-appimage" href="#" target="_blank" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Portable (.AppImage)
+                            </a>
+                            <a id="dl-lin-deb" href="#" target="_blank" class="py-2 px-3 rounded-xl surface hover:opacity-90 font-semibold text-xs flex items-center gap-1.5">
+                                .DEB
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Android -->
+                    <div class="panel rounded-2xl p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-400"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
+                                <div>
+                                    <h3 class="text-base font-bold">Android</h3>
+                                    <p class="text-[11px] text-muted">Android 8.0+ (Touch &amp; Stylus Ready)</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold">v1.0.0</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a id="dl-android-apk" href="#" target="_blank" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs text-center flex items-center justify-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Android Package (.apk)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Release Notes & Supported Formats -->
+            <div class="panel rounded-2xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="space-y-1">
+                    <div class="font-bold text-indigo-300">Native Formats</div>
+                    <p class="text-muted">Open &amp; export <code>.sprf</code>, <code>.aseprite</code> / <code>.ase</code>, <code>.png</code>, <code>.gif</code>, <code>.obj</code> (3D Stack), and <code>.tmx</code> / <code>.json</code> tilemaps.</p>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-bold text-emerald-300">Zero Cloud Dependency</div>
+                    <p class="text-muted">All sprites, 3D stacks, vaults, and tilemaps stay 100% private on your device.</p>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-bold text-amber-300">Lightweight Tauri Core</div>
+                    <p class="text-muted">Desktop installers use your OS native webview for fast startup and tiny installer sizes.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="md:hidden panel border-x-0 border-b-0 flex items-center justify-around py-1 px-1 flex-shrink-0 z-30">
+        <a href="index.html" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-muted"><i data-lucide="home" class="w-4 h-4"></i><span>Home</span></a>
+        <a href="studio.html" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-muted"><i data-lucide="palette" class="w-4 h-4"></i><span>Studio</span></a>
+        <a href="vault.html" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-muted"><i data-lucide="folder-heart" class="w-4 h-4"></i><span>Vault</span></a>
+        <a href="stacker.html" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-muted"><i data-lucide="box" class="w-4 h-4"></i><span>3D</span></a>
+        <a href="downloads.html" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-semibold text-indigo-400 bg-indigo-500/15"><i data-lucide="download" class="w-4 h-4"></i><span>Get App</span></a>
+    </nav>
+
+    <div id="toast-container" class="fixed bottom-16 md:bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <script src="js/common.js"></script>
+    <script>
+        const DEFAULT_GH_REPO = 'YOUR_USERNAME/YOUR_REPO';
+        function getGhRepo() {
+            return localStorage.getItem('spriteforge_gh_repo') || DEFAULT_GH_REPO;
+        }
+        function saveGhRepo() {
+            const val = document.getElementById('gh-repo-input').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+            if (val) localStorage.setItem('spriteforge_gh_repo', val);
+            applyDownloadLinks();
+            if (typeof showToast === 'function') showToast('Updated release repo links', 'success');
+        }
+        function applyDownloadLinks() {
+            const repo = getGhRepo();
+            document.getElementById('gh-repo-input').value = repo === DEFAULT_GH_REPO ? '' : repo;
+            const base = `https://github.com/${repo}/releases/latest/download`;
+            const urls = {
+                winExe: `${base}/SpriteForge.Studio_1.0.0_x64-setup.exe`,
+                winMsi: `${base}/SpriteForge.Studio_1.0.0_x64_en-US.msi`,
+                macDmg: `${base}/SpriteForge.Studio_1.0.0_aarch64.dmg`,
+                linApp: `${base}/SpriteForge.Studio_1.0.0_amd64.AppImage`,
+                linDeb: `${base}/SpriteForge.Studio_1.0.0_amd64.deb`,
+                apk: `${base}/SpriteForge-Android.apk`
+            };
+            document.getElementById('dl-win-exe').href = urls.winExe;
+            document.getElementById('dl-win-msi').href = urls.winMsi;
+            document.getElementById('dl-mac-dmg').href = urls.macDmg;
+            document.getElementById('dl-lin-appimage').href = urls.linApp;
+            document.getElementById('dl-lin-deb').href = urls.linDeb;
+            document.getElementById('dl-android-apk').href = urls.apk;
+            document.getElementById('lnk-all-releases').href = `https://github.com/${repo}/releases/latest`;
+
+            const ua = navigator.userAgent.toLowerCase();
+            const btn = document.getElementById('btn-primary-dl');
+            const lbl = document.getElementById('lbl-primary-dl');
+            const note = document.getElementById('lbl-os-note');
+            if (ua.includes('android')) {
+                btn.href = urls.apk; lbl.textContent = 'Download for Android (.apk)';
+                note.textContent = 'Detected platform: Android • Direct APK Package';
+            } else if (ua.includes('mac')) {
+                btn.href = urls.macDmg; lbl.textContent = 'Download for macOS (.dmg)';
+                note.textContent = 'Detected platform: macOS • Disk Image (.dmg)';
+            } else if (ua.includes('linux')) {
+                btn.href = urls.linApp; lbl.textContent = 'Download for Linux (.AppImage)';
+                note.textContent = 'Detected platform: Linux (x64) • Portable AppImage';
+            } else {
+                btn.href = urls.winExe; lbl.textContent = 'Download for Windows (.exe)';
+                note.textContent = 'Detected platform: Windows (64-bit) • Installer (.exe)';
+            }
+        }
+        window.addEventListener('load', applyDownloadLinks);
+    </script>
+</body>
+</html>

@@ -2,6 +2,7 @@ const CACHE_NAME = 'spriteforge-pwa-v1';
 const ASSETS = [
   './',
   './index.html',
+  './downloads.html',
   './studio.html',
   './slicer.html',
   './vault.html',

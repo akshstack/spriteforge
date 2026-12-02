@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpriteForge Studio — Download</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="bg-[#0f1117] text-slate-100 min-h-screen flex flex-col items-center justify-center p-6 font-sans">
+  <div class="max-w-3xl w-full space-y-8">
+    <div class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-xs font-semibold">v1.0.0 • 100% Offline Pixel, 3D Stack &amp; Tilemap Studio</div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">SpriteForge Studio</h1>
+      <p class="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">2D Pixel Art, Animation Timeline, 3D Voxel Sprite-Stacker, Sheet Slicer, Tilemap (.tmx/.json), and native .aseprite / .sprf support.</p>
+    </div>
+
+    <div class="bg-[#161922] border border-slate-800 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-sm font-bold text-slate-200">Configure Your GitHub Repo Once</h2>
+          <p class="text-xs text-slate-400">Enter your GitHub <code class="text-indigo-300">username/repo</code> to point all buttons to your direct Release files.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="repo-input" type="text" placeholder="username/spriteforge-studio" class="bg-[#0f1117] border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-56">
+          <button onclick="applyRepo()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold">Apply</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a id="dl-win" href="#" target="_blank" class="p-4 rounded-xl bg-[#0f1117] border border-slate-800 hover:border-indigo-500/60 transition flex items-center justify-between">
+          <div><div class="font-bold text-sm">Windows</div><div class="text-xs text-slate-400">Installer (.exe)</div></div>
+          <span class="px-3 py-1.5 rounded-lg bg-indigo-600 text-xs font-semibold">Download .EXE</span>
+        </a>
+        <a id="dl-mac" href="#" target="_blank" class="p-4 rounded-xl bg-[#0f1117] border border-slate-800 hover:border-indigo-500/60 transition flex items-center justify-between">
+          <div><div class="font-bold text-sm">macOS</div><div class="text-xs text-slate-400">Apple Silicon / Intel (.dmg)</div></div>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-700 text-xs font-semibold">Download .DMG</span>
+        </a>
+        <a id="dl-lin" href="#" target="_blank" class="p-4 rounded-xl bg-[#0f1117] border border-slate-800 hover:border-indigo-500/60 transition flex items-center justify-between">
+          <div><div class="font-bold text-sm">Linux</div><div class="text-xs text-slate-400">Portable (.AppImage)</div></div>
+          <span class="px-3 py-1.5 rounded-lg bg-slate-700 text-xs font-semibold">Download .AppImage</span>
+        </a>
+        <a id="dl-apk" href="#" target="_blank" class="p-4 rounded-xl bg-[#0f1117] border border-slate-800 hover:border-emerald-500/60 transition flex items-center justify-between">
+          <div><div class="font-bold text-sm">Android</div><div class="text-xs text-slate-400">Direct App Package (.apk)</div></div>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-semibold">Download .APK</span>
+        </a>
+      </div>
+
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <a id="dl-all" href="#" target="_blank" class="text-indigo-400 hover:underline">View all release files on GitHub &rarr;</a>
+        <a href="../web/index.html" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Launch Web App</a>
+      </div>
+    </div>
+  </div>
+<script>
+const DEFAULT_REPO = 'YOUR_USERNAME/YOUR_REPO';
+function applyRepo() {
+  const repo = (document.getElementById('repo-input').value.trim() || DEFAULT_REPO).replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+  const base = `https://github.com/${repo}/releases/latest/download`;
+  document.getElementById('dl-win').href = `${base}/SpriteForge.Studio_1.0.0_x64-setup.exe`;
+  document.getElementById('dl-mac').href = `${base}/SpriteForge.Studio_1.0.0_aarch64.dmg`;
+  document.getElementById('dl-lin').href = `${base}/SpriteForge.Studio_1.0.0_amd64.AppImage`;
+  document.getElementById('dl-apk').href = `${base}/SpriteForge-Android.apk`;
+  document.getElementById('dl-all').href = `https://github.com/${repo}/releases/latest`;
+}
+applyRepo();
+</script>
+</body>
+</html>
